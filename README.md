@@ -524,13 +524,27 @@ plt.show()
 
 The YAML files written by `dump_yaml` (or `dump_yaml_global` for MPI runs) can be turned into a self-contained, interactive HTML report
 (one time-series chart per metric, filtering, custom plots, and a comparison mode for multiple runs) using
-[hws_visualizer](https://github.com/SC-SGS/hws_visualizer), e.g.:
+[hws_visualizer](https://github.com/SC-SGS/hws_visualizer) (requires Python 3.12+).
+
+Install it from PyPI, which provides the `hws-report` command:
+
+```bash
+pip install hws-visualizer
+hws-report track.yaml                    # writes track_report.html
+```
+
+or run it directly from a git checkout (only the dependencies have to be installed):
 
 ```bash
 git clone https://github.com/SC-SGS/hws_visualizer.git
-pip install plotly pyyaml  # requires Python 3.12+
+pip install plotly pyyaml
 python hws_visualizer/hws-report.py track.yaml
 ```
+
+Both accept the same options, e.g., `-o report.html`, `--title "My Run"`, two or more YAML files for a comparison of
+multiple runs, or `--summary` / `--json` for a compact per-device summary (duration, power, energy, temperature,
+memory, clock frequency, and per-event phases) instead of the HTML report.
+See the [hws_visualizer README](https://github.com/SC-SGS/hws_visualizer#readme) for all options.
 
 <p align="center">
   <img alt="Interactive hws_visualizer report of a CPU sampling run" src=".figures/visualizer_report.png" width="90%">
